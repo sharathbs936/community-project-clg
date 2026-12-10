@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block body %}<h1>Layout planner</h1>
+<form><select class="form-select mb-2" name="location" onchange="this.form.submit()">{% for p in places %}<option value="{{p.id}}" {% if p.id==lid %}selected{% endif %}>{{p.name}}</option>{% endfor %}</select></form>
+{% set tone={'Healthy':'#2f6b45','Needs watering':'#4a90c2','Needs maintenance':'#e0a526','Damaged':'#d9663b','Dead':'#6b4a2f','Unverified':'#aab2ad'} %}
+{% if edit %}<form method="post" id="f"><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="x" id="x"><input type="hidden" name="y" id="y">
+<p>Choose a tree, then tap the plot to place or move its marker.</p><select class="form-select mb-2" name="tree_id" id="t">{% for t in trees %}<option value="{{t.id}}">GT-{{'%05d'%t.id}} {{t.species}}</option>{% endfor %}</select>
+<button class="btn btn-outline-danger btn-sm mb-2" name="remove" value="1">Remove selected marker</button></form>{% endif %}
+<div id="plot" style="position:relative;aspect-ratio:4/3;border:3px solid #6b4a2f;background:#e3ecd8 repeating-linear-gradient(90deg,transparent 0 9.8%,#cbd9bb 9.8% 10%)">
+{% for t in trees if t.x is not none %}<button type="button" class="m" data-id="{{t.id}}" data-info="GT-{{'%05d'%t.id}} {{t.species}}: {{t.status}}" aria-label="{{t.species}} {{t.id}}" style="position:absolute;left:{{t.x}}%;top:{{t.y}}%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:{{tone[t.status]}}"></button>{% endfor %}</div>
+<p class="mt-2" id="info" role="status"></p><p>{% for k,v in tone.items() %}<span class="me-3" style="color:{{v}}">● {{k}}</span>{% endfor %}</p>
+<script>const $=i=>document.getElementById(i);
+document.querySelectorAll('.m').forEach(m=>m.onclick=e=>{e.stopPropagation();if($('t'))$('t').value=m.dataset.id;
+const a=document.createElement('a');a.href='/tree/'+m.dataset.id;a.textContent=m.dataset.info+' (open details)';$('info').replaceChildren(a)});
+$('plot').onclick=e=>{if(!$('f')||!$('t').value)return;const r=$('plot').getBoundingClientRect();
+$('x').value=((e.clientX-r.left)/r.width*100).toFixed(2);$('y').value=((e.clientY-r.top)/r.height*100).toFixed(2);$('f').submit()}</script>{% endblock %}

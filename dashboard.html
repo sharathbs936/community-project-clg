@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}<h1>{{rate}}% of trees surviving</h1>
+<div class="row g-2 mb-3">{% for k,v in stats.items() %}<div class="col-6 col-md-2"><div class="panel stat h-100"><div class="num">{{v}}</div>{{k}}</div></div>{% endfor %}</div>
+<div class="row"><div class="col-md-5"><div class="panel"><canvas id="c"></canvas></div></div>
+<div class="col-md-7"><div class="panel"><h2>Recent activity</h2>{% for r in recent %}<p>{{r.name}} marked tree GT-{{'%05d'%r.tree_id}} as {{r.status}} ({{r.created}})</p>{% else %}<p>Update a tree to see activity here.</p>{% endfor %}</div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>new Chart(document.getElementById('c'),{type:'doughnut',data:{labels:{{counts.keys()|list|tojson}},datasets:[{data:{{counts.values()|list|tojson}},backgroundColor:['#2f6b45','#4a90c2','#e0a526','#d9663b','#6b4a2f','#aab2ad']}]}})</script>{% endblock %}

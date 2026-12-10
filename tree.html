@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block body %}<h1>{{t.species}} (GT-{{'%05d'%t.id}})</h1><div class="panel">
+<p>Health: <strong>{{t.status}}</strong><br>Location: {{t.location}}<br>Site GPS: {{t.site_lat}}, {{t.site_lng}}{% if t.lat is not none %}<br>Tree GPS: {{t.lat}}, {{t.lng}}{% endif %}<br>Planted: {{t.planted_on}}<br>Volunteer: {{t.volunteer}}<br>Initial condition: {{t.initial_condition or 'Not recorded'}}<br>Remarks: {{t.remarks or 'None'}}</p>
+<img src="{{url_for('qr',tid=t.id)}}" width="180" alt="QR code for this tree">{% if g.user %} <a href="{{url_for('gallery',tree=t.id)}}">Photos</a>{% endif %}</div>
+{% if can_edit %}<form method="post" enctype="multipart/form-data" class="panel"><label class="w-100">Monitoring date<input class="form-control mb-2" type="date" name="observed_on"></label><label class="w-100">Photo (optional)<input class="form-control mb-2" type="file" name="photo" accept="image/jpeg,image/png"></label><input type="hidden" name="csrf" value="{{session.csrf}}">
+<select class="form-select mb-2" name="status">{% for s in statuses %}<option {% if s==t.status %}selected{% endif %}>{{s}}</option>{% endfor %}</select>
+<input class="form-control mb-2" type="number" min="0" name="height_cm" placeholder="Height in cm">
+<input class="form-control mb-2" name="note" maxlength="255" placeholder="Maintenance note, e.g. watered">
+<button class="btn btn-success">Save update</button></form>{% endif %}
+<div class="panel"><h2>History</h2>{% for h in history %}<p>{{h.observed_on or h.created}}: {{h.status}}{% if h.height_cm is not none %}, {{h.height_cm}} cm{% endif %}. {{h.note or ''}} {% if h.filename and g.user %}<a href="{{url_for('static',filename='uploads/'+h.filename)}}">View photo</a>{% endif %}</p>{% else %}<p>No updates yet.</p>{% endfor %}</div>{% endblock %}

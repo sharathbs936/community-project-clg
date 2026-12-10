@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block body %}<div class="row">
+{% for action,title in [('login','Log in'),('register','Join as a volunteer')] %}<div class="col-md-6"><form method="post" class="panel">
+<h2>{{title}}</h2><input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="action" value="{{action}}">
+{% if action=='register' %}<input class="form-control mb-2" name="name" placeholder="Name" required>{% endif %}
+<input class="form-control mb-2" type="email" name="email" placeholder="Email" required>
+<input class="form-control mb-2" type="password" name="password" placeholder="Password" required>
+<button class="btn btn-success">{{title}}</button></form></div>{% endfor %}</div>{% endblock %}

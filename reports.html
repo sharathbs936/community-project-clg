@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block body %}<h1>Reports</h1><a class="btn btn-success mb-3" href="{{url_for('full_pdf')}}">Download full PDF</a>
+{% for name,data in reports.items() %}<div class="panel table-responsive"><h2>{{name}}</h2><a href="{{url_for('export_csv',name=name)}}">Download CSV</a><table class="table">{% for r in data %}<tr>{% for v in r %}<td>{{v}}{% endfor %}</tr>{% endfor %}</table></div>{% endfor %}{% endblock %}

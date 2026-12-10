@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block body %}<h1>Maintenance tasks</h1>
+{% if admin %}<form method="post" class="panel row g-2"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<select class="form-select" name="kind">{% for k in kinds %}<option>{{k}}</option>{% endfor %}</select>
+<select class="form-select" name="location_id">{% for l in locations %}<option value="{{l.id}}">{{l.name}}</option>{% endfor %}</select>
+<select class="form-select" name="volunteer_id">{% for u in users %}<option value="{{u.id}}">{{u.name}}</option>{% endfor %}</select>
+<input class="form-control" type="date" name="due" required>
+<select class="form-select" name="priority"><option>Low<option selected>Medium<option>High</select>
+<button class="btn btn-success">Add task</button></form>{% endif %}
+{% for t in rows %}<form method="post" class="panel d-flex flex-wrap gap-2 {% if t.status!='Done' and t.due<today %}border border-danger{% endif %}">
+<input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="id" value="{{t.id}}">
+<span class="me-auto">{{t.kind}} at {{t.location}}, due {{t.due}} ({{t.priority}} priority, {{t.volunteer}}){% if t.status!='Done' and t.due<today %} <strong class="text-danger">Overdue</strong>{% endif %}</span>
+<button class="btn btn-sm btn-success" name="status" value="{{'Pending' if t.status=='Done' else 'Done'}}">{{'Reopen' if t.status=='Done' else 'Mark done'}}</button></form>
+{% else %}<p>No tasks yet.</p>{% endfor %}{% endblock %}

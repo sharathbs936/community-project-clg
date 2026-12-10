@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block body %}<h1>Find a tree</h1><form class="panel d-flex gap-2"><input class="form-control" name="code" placeholder="GT-00001" required><button class="btn btn-success">Open tree</button></form>
+<div class="panel"><button id="go" class="btn btn-success">Scan with camera</button><p id="msg" role="status"></p><div id="reader"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script><script>
+const go=document.getElementById('go'),msg=document.getElementById('msg');
+go.onclick=()=>{go.disabled=true;const s=new Html5Qrcode('reader');
+s.start({facingMode:'environment'},{fps:10,qrbox:220},text=>{const m=text.match(/\/tree\/(\d+)$/);
+if(!m){msg.textContent='This is not a GreenTrack code.';return}s.stop();location.href='/tree/'+m[1]})
+.catch(()=>{go.disabled=false;msg.textContent='Camera unavailable. Allow camera access (localhost or HTTPS), or enter the Tree ID.'})}</script>{% endblock %}

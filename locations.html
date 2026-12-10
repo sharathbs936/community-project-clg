@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block body %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<h1>Plantation locations</h1><div id="map" style="height:350px" class="mb-3"></div>
+{% if g.user.role!='volunteer' %}<form method="post" class="panel"><p>Tap the map to set coordinates.</p><input type="hidden" name="csrf" value="{{session.csrf}}">
+{% for n,l in [('name','Name'),('description','Description'),('lat','Latitude'),('lng','Longitude'),('area_sqm','Area in square metres'),('soil_notes','Soil and environment notes'),('address','Address'),('soil_type','Soil type')] %}
+<input class="form-control mb-2" id="{{n}}" name="{{n}}" placeholder="{{l}}" {% if n not in ['description','soil_notes','address','soil_type'] %}required{% endif %}>{% endfor %}
+<label class="w-100">Plantation date<input class="form-control mb-2" type="date" name="planted_on"></label><button class="btn btn-success">Add location</button></form>{% endif %}
+{% for r in rows %}<div class="panel"><h2 class="fs-5">{{r.name}}</h2>{{r.area_sqm}} m². {{r.address or ''}} {{r.soil_type or ''}} {{r.planted_on or ''}} {{r.description}} {{r.soil_notes}}{% if g.user.role!='volunteer' %} <a href="{{url_for('edit_location',lid=r.id)}}">Edit</a>{% endif %}</div>{% endfor %}
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script><script>
+const pts={{points|tojson}}, map=L.map('map').setView(pts.length?[pts[0].lat,pts[0].lng]:[12.97,77.59],13);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+pts.forEach(p=>{const d=document.createElement('div');d.textContent=p.name;L.marker([p.lat,p.lng]).addTo(map).bindPopup(d)});
+map.on('click',e=>{const a=document.getElementById('lat');if(a){a.value=e.latlng.lat.toFixed(6);document.getElementById('lng').value=e.latlng.lng.toFixed(6)}});
+</script>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}<h1>Project information</h1>
+{% for title,items in [
+('Engineering outcomes',[('Degraded land identification','Sites are mapped with area and soil notes.'),('Layout preparation','The planner positions trees on a plot.'),('Sapling tracking','Each tree has an ID and QR code.'),('Survival monitoring','Condition updates drive the survival rate.'),('Maintenance scheduling','Tasks have due dates, owners and priority.'),('Environmental reporting','Charts and PDF/CSV reports summarise results.')]),
+('Programme outcomes',[('PO2 Problem analysis','Analyses why saplings are lost.'),('PO3 Design of solutions','Designs a full web system.'),('PO4 Investigation','Studies survival and growth data.'),('PO6 Engineer and society','Involves students and volunteers.'),('PO7 Environment and sustainability','Supports lasting green cover.'),('PO11 Project management and finance','Plans tasks and people; cost tracking is future work.')]),
+('Sustainable Development Goals',[('SDG 11 Sustainable Cities and Communities','Helps communities maintain green spaces.'),('SDG 13 Climate Action','Supports tree planting and follow-up care.'),('SDG 15 Life on Land','Helps restore degraded land.')])] %}
+<div class="panel"><h2>{{title}}</h2>{% for a,b in items %}<p><strong>{{a}}.</strong> {{b}}</p>{% endfor %}</div>{% endfor %}{% endblock %}

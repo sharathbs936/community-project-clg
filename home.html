@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block body %}<h1>Welcome, {{g.user.name}}</h1><div class="panel">Assigned site: {{site.name if site else 'None yet. Ask your coordinator.'}}</div>
+<div class="panel"><h2>My pending tasks</h2>{% for t in tasks %}<p>{{t.kind}}, due {{t.due}} ({{t.priority}})</p>{% else %}<p>No pending tasks.</p>{% endfor %}</div>
+<div class="panel"><h2>My trees</h2>{% for t in trees %}<p><a href="{{url_for('tree',tid=t.id)}}">GT-{{'%05d'%t.id}} {{t.species}}</a>: {{t.status}}</p>{% else %}<p>Register a tree to see it here.</p>{% endfor %}</div>{% endblock %}

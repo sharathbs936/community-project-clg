@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block body %}<h1>Analytics</h1><div class="row">{% for c in charts %}<div class="col-lg-6"><div class="panel"><h2 class="fs-5">{{c.title}}</h2>
+<p>{% for l in c.labels %}{{l}}: {{c['values'][loop.index0]}}{% if not loop.last %}, {% endif %}{% else %}No data yet.{% endfor %}</p><canvas id="c{{loop.index0}}"></canvas></div></div>{% endfor %}</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script><script>
+{{charts|tojson}}.forEach((c,i)=>new Chart(document.getElementById('c'+i),{type:c.type,data:{labels:c.labels,datasets:[{label:c.title,data:c.values,backgroundColor:c.type=='doughnut'?['#2f6b45','#4a90c2','#e0a526','#d9663b','#6b4a2f','#aab2ad']:'#2f6b45'}]}}))</script>{% endblock %}

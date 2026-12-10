@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block body %}<h1>Trees</h1><form method="post" class="panel"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<input class="form-control mb-2" name="species" placeholder="Species" required>
+<select class="form-select mb-2" name="location_id" required>{% for l in locations %}<option value="{{l.id}}">{{l.name}}</option>{% endfor %}</select>
+<input class="form-control mb-2" type="date" name="planted_on" required>
+{% if g.user.role!='volunteer' %}<select class="form-select mb-2" name="volunteer_id">{% for u in users %}<option value="{{u.id}}">{{u.name}}</option>{% endfor %}</select>{% endif %}
+<input class="form-control mb-2" name="lat" type="number" step="any" placeholder="Latitude (optional)"><input class="form-control mb-2" name="lng" type="number" step="any" placeholder="Longitude (optional)">
+<label class="w-100">Initial condition<select class="form-select mb-2" name="initial_condition"><option>Healthy<option>Needs watering<option>Needs maintenance<option>Damaged</select></label><input class="form-control mb-2" name="remarks" placeholder="Remarks (optional)">
+<button class="btn btn-success">Register tree</button></form>
+<div class="panel table-responsive"><table class="table"><tr><th>ID<th>Species<th>Location<th>Health</tr>
+{% for t in rows %}<tr><td><a href="{{url_for('tree',tid=t.id)}}">GT-{{'%05d'%t.id}}</a><td>{{t.species}}<td>{{t.location}}<td>{{t.status}}</tr>{% endfor %}</table></div>{% endblock %}

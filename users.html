@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block body %}<h1>Users</h1>{% for u in rows %}<form method="post" class="panel d-flex flex-wrap gap-2">
+<input type="hidden" name="csrf" value="{{session.csrf}}"><input type="hidden" name="id" value="{{u.id}}"><span class="me-auto">{{u.name}} ({{u.email}})</span>
+<select name="role" class="form-select w-auto">{% for r in ['volunteer','coordinator','admin'] %}<option {% if r==u.role %}selected{% endif %}>{{r}}</option>{% endfor %}</select>
+<button class="btn btn-success" {% if u.id==g.user.id %}disabled{% endif %}>Save role</button></form>{% endfor %}{% endblock %}
